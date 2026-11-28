@@ -36,3 +36,9 @@ java {
 	sourceCompatibility = JavaVersion.VERSION_25
 	targetCompatibility = JavaVersion.VERSION_25
 }
+
+// Служебная задача: собирает classpath для локальной разработки (используется в .github/workflows/devref.yml)
+tasks.register('dumpClasspath', Copy) {
+	from(sourceSets.client.compileClasspath.filter { it.isFile() })
+	into layout.buildDirectory.dir('cp')
+}

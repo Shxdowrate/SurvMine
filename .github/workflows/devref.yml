@@ -1,0 +1,33 @@
+name: devref
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  devref:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Classpath + sources
+        run: |
+          chmod +x gradlew
+          ./gradlew dumpClasspath genSources --no-daemon --console=plain || ./gradlew dumpClasspath --no-daemon --console=plain
+          mkdir -p out
+          find ~/.gradle/caches/fabric-loom .gradle -name '*sources*.jar' 2>/dev/null | grep -i minecraft | sort -u > srcs.txt || true
+          cat srcs.txt
+          mkdir -p build/cp/_sources
+          while read -r f; do cp "$f" build/cp/_sources/ || true; done < srcs.txt
+          ls -la build/cp build/cp/_sources
+          tar -C build -czf out/devcp.tar.gz cp
+          ls -la out
+      - name: Upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete devref -y --cleanup-tag || true
+          gh release create devref out/devcp.tar.gz -t "devref" -n "Служебный classpath для разработки" --prerelease
