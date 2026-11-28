@@ -40,12 +40,14 @@ public final class SettlementTicker {
 			s.lastDay = day;
 			newDay(level, s);
 		}
-		if (tod >= 1000 && tod < 6000 && s.lastApplicantDay != day && s.tavern() != null) {
-			s.lastApplicantDay = day;
+		if (tod >= 1000 && tod < 9000 && s.lastApplicantDay != day && s.tavern() != null && server.getTickCount() % 100 == 0) {
 			int n = 1;
 			Building t = s.tavern();
 			if (t != null && s.workersAt(t.id) > 0 && level.getRandom().nextFloat() < 0.4f) n++;
-			for (int i = 0; i < n; i++) spawnApplicant(level, s, null);
+			boolean ok = false;
+			for (int i = 0; i < n; i++) ok |= spawnApplicant(level, s, null);
+			if (!ok && tod < 8800) return; // место за воротами не прогружено — попробуем позже
+			s.lastApplicantDay = day;
 			// вернувшиеся беглецы
 			Iterator<Resident> it = s.escaped.iterator();
 			while (it.hasNext()) {
@@ -62,10 +64,10 @@ public final class SettlementTicker {
 			while (s.escaped.size() > 20) s.escaped.remove(0);
 			SettlementData.dirty(server);
 		}
-		if (tod >= 4000 && tod < 9000 && s.lastTraderDay != day && day >= s.nextTraderDay) {
+		if (tod >= 4000 && tod < 9000 && s.lastTraderDay != day && day >= s.nextTraderDay && server.getTickCount() % 100 == 0) {
+			if (!spawnTrader(level, s) && tod < 8800) return;
 			s.lastTraderDay = day;
 			s.nextTraderDay = day + 2 + level.getRandom().nextInt(3);
-			spawnTrader(level, s);
 			SettlementData.dirty(server);
 		}
 		// по одному зданию пересканируем раз в 5 секунд
@@ -152,11 +154,11 @@ public final class SettlementTicker {
 		return null;
 	}
 
-	public static void spawnApplicant(ServerLevel level, Settlement s, @Nullable Resident existing) {
+	public static boolean spawnApplicant(ServerLevel level, Settlement s, @Nullable Resident existing) {
 		BlockPos pos = edgePos(level, s, 12);
-		if (pos == null) return;
+		if (pos == null) return false;
 		SettlerEntity e = ModEntities.SETTLER.create(level, EntitySpawnReason.EVENT);
-		if (e == null) return;
+		if (e == null) return false;
 		Resident r;
 		if (existing != null) {
 			r = new Resident(e.getUUID(), existing.name);
@@ -178,13 +180,14 @@ public final class SettlementTicker {
 		level.addFreshEntity(e);
 		s.applicants.put(r.id, r);
 		s.announce(level, (existing != null ? "Вернулся(лась) " : "К поселению идёт ") + r.name + " — просит принять. Досье — в таверне.", ChatFormatting.AQUA);
+		return true;
 	}
 
-	public static void spawnTrader(ServerLevel level, Settlement s) {
+	public static boolean spawnTrader(ServerLevel level, Settlement s) {
 		BlockPos pos = edgePos(level, s, 10);
-		if (pos == null) return;
+		if (pos == null) return false;
 		SettlerEntity e = ModEntities.SETTLER.create(level, EntitySpawnReason.EVENT);
-		if (e == null) return;
+		if (e == null) return false;
 		RandomSource rnd = level.getRandom();
 		e.goldOnly = rnd.nextFloat() < 0.3f;
 		String town = TOWNS[rnd.nextInt(TOWNS.length)];
@@ -195,5 +198,6 @@ public final class SettlementTicker {
 		e.snapTo(pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5, 0, 0);
 		level.addFreshEntity(e);
 		s.announce(level, "Пришёл торговец из поселения «" + town + "»" + (e.goldOnly ? " — принимает только золото" : " — принимает медь и золото") + ". Он ждёт у таверны.", ChatFormatting.GOLD);
+		return true;
 	}
 }

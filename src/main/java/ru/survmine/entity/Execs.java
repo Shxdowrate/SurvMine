@@ -521,37 +521,29 @@ public final class Execs {
 			BlockPos best = null;
 			double bd = Double.MAX_VALUE;
 			BlockPos.MutableBlockPos m = new BlockPos.MutableBlockPos();
-			int yLo = -6, yHi = 10;
-			// поиск по спирали слоями от самого жителя, но в пределах радиуса от центра
-			for (int dx = -rad; dx <= rad; dx += 1) {
-				for (int dz = -rad; dz <= rad; dz += 1) {
-					int x = c.getX() + dx, z = c.getZ() + dz;
-					if (!level.isLoaded(m.set(x, me.getY(), z))) continue;
-					int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z);
-					for (int y = Math.max(top + yLo, level.getMinY()); y <= top + yHi && y <= top + 1; y++) {
-						m.set(x, y, z);
-						BlockState st = level.getBlockState(m);
-						if (!res.blocks.test(st)) continue;
-						if (blacklist.contains(m.asLong())) continue;
-						double d = m.distSqr(me);
-						if (d < bd && natural(m, st)) {
-							bd = d;
-							best = m.immutable();
-						}
-					}
-					if (res == Resource.WOOD || res == Resource.PLANTS) {
-						// брёвна могут быть выше вершины (листва перекрывает) — проверим ствол вниз от вершины
-						for (int y = top; y > top - 12; y--) {
+			int stopAt = Integer.MAX_VALUE;
+			int maxR = rad * 2;
+			// кольцами от жителя наружу; колонка должна быть в радиусе от центра поиска
+			for (int r = 0; r <= maxR && r <= stopAt; r++) {
+				for (int dx = -r; dx <= r; dx++) {
+					for (int dz = -r; dz <= r; dz++) {
+						if (Math.abs(dx) != r && Math.abs(dz) != r) continue;
+						int x = me.getX() + dx, z = me.getZ() + dz;
+						if (Math.abs(x - c.getX()) > rad || Math.abs(z - c.getZ()) > rad) continue;
+						if (!level.isLoaded(m.set(x, me.getY(), z))) continue;
+						int top = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING, x, z);
+						int lo = Math.max(level.getMinY(), Math.min(top, me.getY()) - (res == Resource.WOOD ? 14 : 6));
+						for (int y = top; y >= lo; y--) {
 							m.set(x, y, z);
 							BlockState st = level.getBlockState(m);
-							if (res.blocks.test(st) && !blacklist.contains(m.asLong())) {
-								double d = m.distSqr(me);
-								if (d < bd && natural(m, st)) {
-									bd = d;
-									best = m.immutable();
-								}
-								break;
+							if (!res.blocks.test(st) || blacklist.contains(m.asLong())) continue;
+							double d = m.distSqr(me);
+							if (d < bd && natural(m, st)) {
+								bd = d;
+								best = m.immutable();
+								if (stopAt == Integer.MAX_VALUE) stopAt = r + 3;
 							}
+							if (res != Resource.WOOD) break;
 						}
 					}
 				}
