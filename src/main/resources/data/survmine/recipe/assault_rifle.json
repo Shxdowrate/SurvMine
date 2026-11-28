@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "survmine:gun_parts",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    "IIP",
+    "PIW",
+    "P  "
+  ],
+  "result": {
+    "id": "survmine:assault_rifle",
+    "count": 1
+  }
+}

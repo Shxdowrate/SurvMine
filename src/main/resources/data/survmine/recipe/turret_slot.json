@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "survmine:gun_parts",
+    "D": "minecraft:dispenser",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "PDP",
+    "IRI",
+    "III"
+  ],
+  "result": {
+    "id": "survmine:turret_slot",
+    "count": 1
+  }
+}

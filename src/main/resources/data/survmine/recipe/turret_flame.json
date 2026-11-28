@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "survmine:gun_parts",
+    "C": "minecraft:campfire",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "PCP",
+    "IRI",
+    "III"
+  ],
+  "result": {
+    "id": "survmine:turret_flame",
+    "count": 1
+  }
+}

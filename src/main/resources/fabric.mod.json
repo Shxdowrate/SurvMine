@@ -3,22 +3,35 @@
 	"id": "survmine",
 	"version": "${version}",
 	"name": "SurvMine",
-	"description": "Зомби-выживание: крепость, поселенцы, оружие и турели.",
-	"authors": ["Shxdowrate"],
+	"description": "Выживание в зомби-апокалипсис и холод: основание поселения, жители-работники с задачами, здания, модульные ворота, экономика, огнестрельное оружие и турели. Механики работают в мирах типа «SurvMine» и «SurvMine (плоский)».",
+	"authors": [
+		"Shxdowrate"
+	],
 	"license": "All-Rights-Reserved",
 	"environment": "*",
 	"entrypoints": {
-		"main": ["ru.survmine.SurvMine"],
-		"client": ["ru.survmine.client.SurvMineClient"]
+		"main": [
+			"ru.survmine.SurvMine"
+		],
+		"client": [
+			"ru.survmine.client.SurvMineClient"
+		]
 	},
 	"mixins": [
 		"survmine.mixins.json",
-		{ "config": "survmine.client.mixins.json", "environment": "client" }
+		{
+			"config": "survmine.client.mixins.json",
+			"environment": "client"
+		}
 	],
 	"depends": {
 		"fabricloader": ">=0.18.4",
 		"minecraft": "~26.1",
 		"java": ">=25",
 		"fabric-api": "*"
+	},
+	"icon": "assets/survmine/icon.png",
+	"contact": {
+		"sources": "https://github.com/Shxdowrate/SurvMine"
 	}
 }

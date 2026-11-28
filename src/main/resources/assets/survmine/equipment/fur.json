@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "survmine:fur"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "survmine:fur"
+      }
+    ]
+  }
+}

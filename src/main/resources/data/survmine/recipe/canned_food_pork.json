@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:iron_nugget",
+    "minecraft:cooked_porkchop"
+  ],
+  "result": {
+    "id": "survmine:canned_food",
+    "count": 1
+  }
+}

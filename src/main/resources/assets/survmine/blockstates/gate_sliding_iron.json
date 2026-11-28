@@ -1,0 +1,60 @@
+{
+  "variants": {
+    "axis=x,open=false,right=false,top=false": {
+      "model": "survmine:block/gate_sliding_iron"
+    },
+    "axis=x,open=false,right=false,top=true": {
+      "model": "survmine:block/gate_sliding_iron"
+    },
+    "axis=x,open=false,right=true,top=false": {
+      "model": "survmine:block/gate_sliding_iron"
+    },
+    "axis=x,open=false,right=true,top=true": {
+      "model": "survmine:block/gate_sliding_iron"
+    },
+    "axis=x,open=true,right=false,top=false": {
+      "model": "survmine:block/empty"
+    },
+    "axis=x,open=true,right=false,top=true": {
+      "model": "survmine:block/gate_sliding_iron_rail"
+    },
+    "axis=x,open=true,right=true,top=false": {
+      "model": "survmine:block/empty"
+    },
+    "axis=x,open=true,right=true,top=true": {
+      "model": "survmine:block/gate_sliding_iron_rail"
+    },
+    "axis=z,open=false,right=false,top=false": {
+      "model": "survmine:block/gate_sliding_iron",
+      "y": 90
+    },
+    "axis=z,open=false,right=false,top=true": {
+      "model": "survmine:block/gate_sliding_iron",
+      "y": 90
+    },
+    "axis=z,open=false,right=true,top=false": {
+      "model": "survmine:block/gate_sliding_iron",
+      "y": 90
+    },
+    "axis=z,open=false,right=true,top=true": {
+      "model": "survmine:block/gate_sliding_iron",
+      "y": 90
+    },
+    "axis=z,open=true,right=false,top=false": {
+      "model": "survmine:block/empty",
+      "y": 90
+    },
+    "axis=z,open=true,right=false,top=true": {
+      "model": "survmine:block/gate_sliding_iron_rail",
+      "y": 90
+    },
+    "axis=z,open=true,right=true,top=false": {
+      "model": "survmine:block/empty",
+      "y": 90
+    },
+    "axis=z,open=true,right=true,top=true": {
+      "model": "survmine:block/gate_sliding_iron_rail",
+      "y": 90
+    }
+  }
+}

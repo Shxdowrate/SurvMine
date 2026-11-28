@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:red_dye",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    "IIR",
+    "IS ",
+    " S "
+  ],
+  "result": {
+    "id": "survmine:fire_axe",
+    "count": 1
+  }
+}

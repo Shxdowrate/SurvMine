@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "survmine:gun_parts",
+    "W": "#minecraft:planks"
+  },
+  "pattern": [
+    "IIW",
+    "PP ",
+    "  W"
+  ],
+  "result": {
+    "id": "survmine:shotgun",
+    "count": 1
+  }
+}

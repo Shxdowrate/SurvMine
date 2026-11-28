@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "M": "minecraft:iron_block",
+    "X": "minecraft:piston"
+  },
+  "pattern": [
+    "MXM",
+    "MXM"
+  ],
+  "result": {
+    "id": "survmine:gate_garage_steel",
+    "count": 4
+  }
+}

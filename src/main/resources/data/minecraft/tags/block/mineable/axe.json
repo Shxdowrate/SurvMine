@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "survmine:gate_single_wood",
+    "survmine:gate_double_wood",
+    "survmine:gate_garage_wood",
+    "survmine:gate_sliding_wood",
+    "survmine:gate_portcullis_wood",
+    "survmine:palisade",
+    "survmine:building_flag",
+    "survmine:reinforced_wooden_door",
+    "survmine:tent"
+  ]
+}

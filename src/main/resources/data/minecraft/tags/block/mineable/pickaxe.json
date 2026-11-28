@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "survmine:gate_single_iron",
+    "survmine:gate_single_steel",
+    "survmine:gate_double_iron",
+    "survmine:gate_double_steel",
+    "survmine:gate_garage_iron",
+    "survmine:gate_garage_steel",
+    "survmine:gate_sliding_iron",
+    "survmine:gate_sliding_steel",
+    "survmine:gate_portcullis_iron",
+    "survmine:gate_portcullis_steel",
+    "survmine:steel_door",
+    "survmine:heater",
+    "survmine:barbed_wire",
+    "survmine:turret_slot",
+    "survmine:turret_mg",
+    "survmine:turret_flame"
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "M": "#minecraft:planks",
+    "X": "minecraft:piston"
+  },
+  "pattern": [
+    "MXM",
+    "MXM"
+  ],
+  "result": {
+    "id": "survmine:gate_garage_wood",
+    "count": 6
+  }
+}

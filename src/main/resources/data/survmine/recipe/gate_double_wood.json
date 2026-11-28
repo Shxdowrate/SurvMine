@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "M": "#minecraft:planks",
+    "X": "minecraft:tripwire_hook"
+  },
+  "pattern": [
+    "MXM",
+    "MXM"
+  ],
+  "result": {
+    "id": "survmine:gate_double_wood",
+    "count": 6
+  }
+}

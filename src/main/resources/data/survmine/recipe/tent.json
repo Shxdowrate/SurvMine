@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "W": "#minecraft:wool",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " W ",
+    "WSW",
+    "W W"
+  ],
+  "result": {
+    "id": "survmine:tent",
+    "count": 1
+  }
+}

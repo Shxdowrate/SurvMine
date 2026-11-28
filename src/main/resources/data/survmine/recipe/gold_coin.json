@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "survmine:gold_coin",
+    "count": 4
+  }
+}

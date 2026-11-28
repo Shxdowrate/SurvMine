@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "W": "#minecraft:wool",
+    "L": "minecraft:leather"
+  },
+  "pattern": [
+    "LWL",
+    "W W",
+    "W W"
+  ],
+  "result": {
+    "id": "survmine:fur_pants",
+    "count": 1
+  }
+}

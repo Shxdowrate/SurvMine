@@ -1,0 +1,184 @@
+{
+  "variants": {
+    "facing=north,kind=0": {
+      "model": "survmine:block/building_flag_0"
+    },
+    "facing=north,kind=1": {
+      "model": "survmine:block/building_flag_1"
+    },
+    "facing=north,kind=2": {
+      "model": "survmine:block/building_flag_2"
+    },
+    "facing=north,kind=3": {
+      "model": "survmine:block/building_flag_3"
+    },
+    "facing=north,kind=4": {
+      "model": "survmine:block/building_flag_4"
+    },
+    "facing=north,kind=5": {
+      "model": "survmine:block/building_flag_5"
+    },
+    "facing=north,kind=6": {
+      "model": "survmine:block/building_flag_6"
+    },
+    "facing=north,kind=7": {
+      "model": "survmine:block/building_flag_7"
+    },
+    "facing=north,kind=8": {
+      "model": "survmine:block/building_flag_8"
+    },
+    "facing=north,kind=9": {
+      "model": "survmine:block/building_flag_9"
+    },
+    "facing=north,kind=10": {
+      "model": "survmine:block/building_flag_10"
+    },
+    "facing=north,kind=11": {
+      "model": "survmine:block/building_flag_11"
+    },
+    "facing=east,kind=0": {
+      "model": "survmine:block/building_flag_0",
+      "y": 90
+    },
+    "facing=east,kind=1": {
+      "model": "survmine:block/building_flag_1",
+      "y": 90
+    },
+    "facing=east,kind=2": {
+      "model": "survmine:block/building_flag_2",
+      "y": 90
+    },
+    "facing=east,kind=3": {
+      "model": "survmine:block/building_flag_3",
+      "y": 90
+    },
+    "facing=east,kind=4": {
+      "model": "survmine:block/building_flag_4",
+      "y": 90
+    },
+    "facing=east,kind=5": {
+      "model": "survmine:block/building_flag_5",
+      "y": 90
+    },
+    "facing=east,kind=6": {
+      "model": "survmine:block/building_flag_6",
+      "y": 90
+    },
+    "facing=east,kind=7": {
+      "model": "survmine:block/building_flag_7",
+      "y": 90
+    },
+    "facing=east,kind=8": {
+      "model": "survmine:block/building_flag_8",
+      "y": 90
+    },
+    "facing=east,kind=9": {
+      "model": "survmine:block/building_flag_9",
+      "y": 90
+    },
+    "facing=east,kind=10": {
+      "model": "survmine:block/building_flag_10",
+      "y": 90
+    },
+    "facing=east,kind=11": {
+      "model": "survmine:block/building_flag_11",
+      "y": 90
+    },
+    "facing=south,kind=0": {
+      "model": "survmine:block/building_flag_0",
+      "y": 180
+    },
+    "facing=south,kind=1": {
+      "model": "survmine:block/building_flag_1",
+      "y": 180
+    },
+    "facing=south,kind=2": {
+      "model": "survmine:block/building_flag_2",
+      "y": 180
+    },
+    "facing=south,kind=3": {
+      "model": "survmine:block/building_flag_3",
+      "y": 180
+    },
+    "facing=south,kind=4": {
+      "model": "survmine:block/building_flag_4",
+      "y": 180
+    },
+    "facing=south,kind=5": {
+      "model": "survmine:block/building_flag_5",
+      "y": 180
+    },
+    "facing=south,kind=6": {
+      "model": "survmine:block/building_flag_6",
+      "y": 180
+    },
+    "facing=south,kind=7": {
+      "model": "survmine:block/building_flag_7",
+      "y": 180
+    },
+    "facing=south,kind=8": {
+      "model": "survmine:block/building_flag_8",
+      "y": 180
+    },
+    "facing=south,kind=9": {
+      "model": "survmine:block/building_flag_9",
+      "y": 180
+    },
+    "facing=south,kind=10": {
+      "model": "survmine:block/building_flag_10",
+      "y": 180
+    },
+    "facing=south,kind=11": {
+      "model": "survmine:block/building_flag_11",
+      "y": 180
+    },
+    "facing=west,kind=0": {
+      "model": "survmine:block/building_flag_0",
+      "y": 270
+    },
+    "facing=west,kind=1": {
+      "model": "survmine:block/building_flag_1",
+      "y": 270
+    },
+    "facing=west,kind=2": {
+      "model": "survmine:block/building_flag_2",
+      "y": 270
+    },
+    "facing=west,kind=3": {
+      "model": "survmine:block/building_flag_3",
+      "y": 270
+    },
+    "facing=west,kind=4": {
+      "model": "survmine:block/building_flag_4",
+      "y": 270
+    },
+    "facing=west,kind=5": {
+      "model": "survmine:block/building_flag_5",
+      "y": 270
+    },
+    "facing=west,kind=6": {
+      "model": "survmine:block/building_flag_6",
+      "y": 270
+    },
+    "facing=west,kind=7": {
+      "model": "survmine:block/building_flag_7",
+      "y": 270
+    },
+    "facing=west,kind=8": {
+      "model": "survmine:block/building_flag_8",
+      "y": 270
+    },
+    "facing=west,kind=9": {
+      "model": "survmine:block/building_flag_9",
+      "y": 270
+    },
+    "facing=west,kind=10": {
+      "model": "survmine:block/building_flag_10",
+      "y": 270
+    },
+    "facing=west,kind=11": {
+      "model": "survmine:block/building_flag_11",
+      "y": 270
+    }
+  }
+}

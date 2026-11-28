@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "survmine:item/turret_head_slot"
+  }
+}

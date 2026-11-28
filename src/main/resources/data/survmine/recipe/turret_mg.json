@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "survmine:gun_parts",
+    "I": "minecraft:iron_ingot",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    "PPP",
+    "IRI",
+    "III"
+  ],
+  "result": {
+    "id": "survmine:turret_mg",
+    "count": 1
+  }
+}

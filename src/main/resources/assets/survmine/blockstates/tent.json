@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=south": {
+      "model": "survmine:block/tent"
+    },
+    "facing=west": {
+      "model": "survmine:block/tent",
+      "y": 90
+    },
+    "facing=north": {
+      "model": "survmine:block/tent",
+      "y": 180
+    },
+    "facing=east": {
+      "model": "survmine:block/tent",
+      "y": 270
+    }
+  }
+}

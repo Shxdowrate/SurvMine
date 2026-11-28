@@ -1,0 +1,43 @@
+{
+  "gun.pistol": {
+    "sounds": [
+      "survmine:pistol"
+    ],
+    "subtitle": "subtitles.survmine.gun"
+  },
+  "gun.rifle": {
+    "sounds": [
+      "survmine:rifle"
+    ],
+    "subtitle": "subtitles.survmine.gun"
+  },
+  "gun.shotgun": {
+    "sounds": [
+      "survmine:shotgun"
+    ],
+    "subtitle": "subtitles.survmine.gun"
+  },
+  "gun.smg": {
+    "sounds": [
+      "survmine:smg"
+    ],
+    "subtitle": "subtitles.survmine.gun"
+  },
+  "gun.reload": {
+    "sounds": [
+      "survmine:reload"
+    ],
+    "subtitle": "subtitles.survmine.reload"
+  },
+  "gun.empty": {
+    "sounds": [
+      "survmine:empty"
+    ]
+  },
+  "turret.flame": {
+    "sounds": [
+      "survmine:flame"
+    ],
+    "subtitle": "subtitles.survmine.flame"
+  }
+}

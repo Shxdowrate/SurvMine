@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "P": "#minecraft:planks",
+    "S": "minecraft:stick"
+  },
+  "pattern": [
+    " I ",
+    "IPI",
+    " S "
+  ],
+  "result": {
+    "id": "survmine:repair_kit",
+    "count": 2
+  }
+}

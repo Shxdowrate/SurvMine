@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "P": "#minecraft:planks",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "PI",
+    "PP",
+    "PI"
+  ],
+  "result": {
+    "id": "survmine:reinforced_wooden_door",
+    "count": 2
+  }
+}
