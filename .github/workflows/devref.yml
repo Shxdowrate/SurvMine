@@ -25,6 +25,26 @@ jobs:
           mkdir -p build/cp/_sources
           while read -r f; do cp "$f" build/cp/_sources/ || true; done < srcs.txt
           ls -la build/cp build/cp/_sources
+          ./gradlew downloadAssets --no-daemon --console=plain || true
+          mkdir -p build/cp/_natives build/cp/_assets/indexes build/cp/_assets/objects
+          find ~/.gradle/caches/fabric-loom -name '*.so' -path '*natives*' -exec cp {} build/cp/_natives/ \; || true
+          find ~/.gradle -name 'lwjgl*natives-linux.jar' -exec cp {} build/cp/_natives/ \; || true
+          A=$(find ~/.gradle/caches/fabric-loom -type d -name assets | head -n1)
+          echo "assets dir: $A"; ls $A || true
+          cp $A/indexes/*.json build/cp/_assets/indexes/ || true
+          python3 - "$A" <<'PY'
+          import json,glob,os,shutil,sys
+          a=sys.argv[1]
+          for idx in glob.glob(a+'/indexes/*.json'):
+              d=json.load(open(idx))
+              for k,v in d.get('objects',{}).items():
+                  if k.endswith('.ogg'): continue
+                  h=v['hash']; src=f"{a}/objects/{h[:2]}/{h}"
+                  if os.path.exists(src):
+                      os.makedirs(f"build/cp/_assets/objects/{h[:2]}",exist_ok=True)
+                      shutil.copy(src,f"build/cp/_assets/objects/{h[:2]}/{h}")
+          PY
+          du -sh build/cp/_natives build/cp/_assets || true
           tar -C build -czf out/devcp.tar.gz cp
           ls -la out
       - name: Upload

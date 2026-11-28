@@ -13,6 +13,10 @@ import ru.survmine.entity.SettlerEntity;
 
 /** Житель: модель игрока со своими скинами. */
 public class SettlerRenderer extends HumanoidMobRenderer<SettlerEntity, AvatarRenderState, PlayerModel> {
+	public static class State extends AvatarRenderState {
+		public int skinIndex;
+	}
+
 	private static final Identifier[] SKINS = new Identifier[11];
 
 	static {
@@ -27,18 +31,18 @@ public class SettlerRenderer extends HumanoidMobRenderer<SettlerEntity, AvatarRe
 
 	@Override
 	public AvatarRenderState createRenderState() {
-		return new AvatarRenderState();
+		return new State();
 	}
 
 	@Override
 	public void extractRenderState(SettlerEntity e, AvatarRenderState s, float pt) {
 		super.extractRenderState(e, s, pt);
-		s.id = e.skin();
+		if (s instanceof State st) st.skinIndex = e.skin();
 		s.showCape = false;
 	}
 
 	@Override
 	public Identifier getTextureLocation(AvatarRenderState s) {
-		return SKINS[Math.floorMod(s.id, SKINS.length)];
+		return SKINS[Math.floorMod(s instanceof State st ? st.skinIndex : 0, SKINS.length)];
 	}
 }
